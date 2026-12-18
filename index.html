@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>弘光科大多遊系 113–115 學年度錄取分數</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* ===== 版型沿用「互動媒體製作」單元簡報的紙感配色與元件 ===== */
+:root{
+  --paper:#F3EEE4; --surface:#FFFFFF; --surface-2:#F8F4EA;
+  --ink:#211C15; --ink-2:#5A5044; --ink-3:#8B806E;
+  --line:#DCD3C0; --line-soft:#EAE2D2;
+  --brand:#C1502E; --brand-soft:#F7E3D8;
+  --ai:#2B6E63; --ai-soft:#DEEBE7;
+  --ok:#2F7D4F; --ok-soft:#E4F2E9;
+  --warn:#9C6B14; --warn-soft:#F7ECD9;
+  --shadow:0 1px 2px rgba(33,28,21,.06),0 8px 24px rgba(33,28,21,.08);
+  --f-zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-la:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mo:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+/* 深色模式：跟隨系統，或用右上角按鈕切換 */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#181510; --surface:#211C16; --surface-2:#28221B;
+    --ink:#ECE6DA; --ink-2:#B8AD9B; --ink-3:#8C8171;
+    --line:#3A3327; --line-soft:#2E281F;
+    --brand:#E8845F; --brand-soft:#3A2419;
+    --ai:#68B3A2; --ai-soft:#173029;
+    --ok:#7EC495; --ok-soft:#163224;
+    --warn:#E1B35D; --warn-soft:#332715;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#181510; --surface:#211C16; --surface-2:#28221B;
+  --ink:#ECE6DA; --ink-2:#B8AD9B; --ink-3:#8C8171;
+  --line:#3A3327; --line-soft:#2E281F;
+  --brand:#E8845F; --brand-soft:#3A2419;
+  --ai:#68B3A2; --ai-soft:#173029;
+  --ok:#7EC495; --ok-soft:#163224;
+  --warn:#E1B35D; --warn-soft:#332715;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-zh);font-size:15px;
+  line-height:1.72;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3,h4,p,ul,ol,dl{margin:0}
+ul,ol{padding-left:1.15em}
+li{margin-block:.4em}
+strong{font-weight:700}
+a{color:var(--ai)}
+
+.topbar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 20px;
+  padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:14px;white-space:nowrap}
+.brand span{color:var(--brand)}
+.lockchip{font-family:var(--f-mo);font-size:11px;font-weight:600;color:var(--ai);background:var(--ai-soft);
+  border:1px solid color-mix(in srgb,var(--ai) 35%,transparent);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.topbar .sp{flex:1 1 auto}
+.tbtn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+  font-family:var(--f-mo);font-size:11px;border-radius:8px;padding:5px 10px;cursor:pointer}
+.tbtn:hover{color:var(--ink);border-color:var(--ink-3)}
+.progress{flex:0 0 auto;height:3px;background:var(--line-soft)}
+.progress i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s ease}
+
+.stage{flex:1 1 auto;overflow-y:auto;overflow-x:hidden}
+.stage:focus{outline:none}
+.slide{max-width:1000px;margin:0 auto;padding:32px 20px 46px;display:flex;flex-direction:column;gap:18px}
+@media(prefers-reduced-motion:no-preference){.slide{animation:rise .28s ease both}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.navbar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 20px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
+.navbtn{appearance:none;cursor:pointer;font-family:var(--f-zh);font-weight:700;font-size:13px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--ink);border-radius:10px;padding:9px 15px;white-space:nowrap}
+.navbtn:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+.navbtn:focus-visible,.tbtn:focus-visible,select:focus-visible,.toc button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.counter{flex:1 1 auto;text-align:center;font-family:var(--f-mo);font-size:12px;color:var(--ink-3);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.counter b{color:var(--ink);font-weight:600}
+.jump{font-family:var(--f-zh);font-size:12px;max-width:min(40vw,250px);border:1px solid var(--line);
+  background:var(--surface-2);color:var(--ink-2);border-radius:8px;padding:6px 8px}
+
+.eyebrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font-family:var(--f-mo);font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--brand);
+  background:var(--brand-soft);border-radius:6px;padding:3px 9px}
+.kicker{font-family:var(--f-mo);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+h2.title{font-weight:900;font-size:clamp(23px,4.2vw,33px);line-height:1.3;text-wrap:balance}
+.lead{font-size:15.5px;color:var(--ink-2);max-width:68ch}
+h3.sec{font-weight:700;font-size:15.5px;display:flex;align-items:flex-start;gap:9px}
+h3.sec::before{content:"";width:4px;height:17px;background:var(--brand);border-radius:2px;flex:0 0 auto;margin-top:4px}
+
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.card p{font-size:13.5px;color:var(--ink-2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.flat{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.flat p{font-size:13px;color:var(--ink-2)}
+.brandcard{border-top:3px solid var(--brand)}
+.aicard{border-top:3px solid var(--ai)}
+.mutedcard{opacity:.72}
+.tag{font-family:var(--f-mo);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tag.brand{color:var(--brand)} .tag.ai{color:var(--ai)} .tag.mute{color:var(--ink-3)}
+
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px}
+.note b{color:var(--warn)}
+.good{border-left:3px solid var(--ok);background:var(--ok-soft);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px}
+.good b{color:var(--ok)}
+.ai-callout{border-left:3px solid var(--ai);background:var(--ai-soft);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px}
+.ai-callout b{color:var(--ai)}
+.src-note{font-size:12.5px;color:var(--ink-3)}
+
+.scroll{overflow-x:auto;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+thead th{background:var(--surface-2);font-weight:700;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.mono{font-family:var(--f-mo);font-variant-numeric:tabular-nums}
+td.score{font-family:var(--f-mo);font-weight:600;color:var(--brand)}
+tr.hl td{background:color-mix(in srgb,var(--brand-soft) 55%,transparent)}
+
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px}
+.toc button{text-align:left;cursor:pointer;font:inherit;background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:11px;padding:12px 14px;color:var(--ink);display:flex;gap:11px;align-items:flex-start}
+.toc button:hover{border-color:var(--brand)}
+.toc b{font-family:var(--f-mo);font-size:12px;color:var(--brand);font-weight:600;flex:0 0 auto;margin-top:2px}
+.toc span{font-size:14px;font-weight:500}
+
+.cover{gap:24px;padding-top:50px}
+.cover .big{font-weight:900;font-size:clamp(28px,6vw,48px);line-height:1.2;letter-spacing:-.01em}
+.cover .big em{font-style:normal;color:var(--brand)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.meta div{background:var(--surface);border:1px solid var(--line-soft);border-radius:11px;padding:11px 14px}
+.meta dt{font-family:var(--f-mo);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.meta dd{margin:2px 0 0;font-weight:700;font-size:14px}
+.kbd{font-family:var(--f-mo);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;
+  padding:1px 5px;color:var(--ink-2);background:var(--surface-2)}
+
+/* 公式列 */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.formula span{background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;padding:8px 14px;font-weight:700;box-shadow:var(--shadow)}
+.formula span.x2{border-color:var(--brand);color:var(--brand)}
+.formula i{font-style:normal;color:var(--ink-3);font-family:var(--f-mo)}
+
+/* 步驟格 */
+.stepgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:640px){.stepgrid{grid-template-columns:repeat(2,1fr)}}
+.stepbox{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+.stepbox .sn{font-family:var(--f-mo);font-size:11px;color:var(--ai);font-weight:700;letter-spacing:.06em}
+.stepbox h4{font-weight:700;font-size:14.5px;margin:6px 0 4px}
+.stepbox p{font-size:12.5px;color:var(--ink-2);margin:0}
+
+/* 長條圖：寬度以 350 分為滿格（從 0 起算） */
+.bars{display:flex;flex-direction:column;gap:8px}
+.brow{display:grid;grid-template-columns:3.2em 1fr 4.2em;align-items:center;gap:10px;font-size:13px}
+.brow span{font-family:var(--f-mo);color:var(--ink-3)}
+.brow b{font-family:var(--f-mo);font-weight:600;text-align:right}
+.track{height:18px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px;width:calc(var(--v) / 350 * 100%)}
+.fill.a{background:var(--ai)} .fill.b{background:var(--brand)}
+
+.pill{display:inline-block;font-family:var(--f-mo);font-size:10.5px;font-weight:600;border-radius:99px;padding:2px 9px}
+.pill.score{color:var(--brand);background:var(--brand-soft)}
+.pill.level{color:var(--ai);background:var(--ai-soft)}
+.pill.rank{color:var(--warn);background:var(--warn-soft)}
+.pill.none{color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line)}
+
+@media(max-width:640px){
+  .slide{padding:24px 16px 38px}
+  .jump{display:none}
+  .lockchip{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">弘光多遊系 · <span>錄取分數</span></div>
+  <div class="lockchip">113–115 學年度 · 各招生管道</div>
+  <div class="sp"></div>
+  <button class="tbtn" id="themebtn" type="button" aria-label="切換深淺色">◐</button>
+</header>
+<div class="progress"><i id="bar"></i></div>
+
+<main class="stage" id="stage" tabindex="-1">
+
+<!-- ============ 封面 ============ -->
+<section class="slide cover" data-toc="封面" data-n="封面">
+  <div class="kicker">弘光科技大學 · 多媒體遊戲發展與應用系</div>
+  <h1 class="big">想進多遊系，<br>要考<em>幾分</em>？</h1>
+  <p class="lead">113–115 學年度各招生管道錄取分數彙整：只要是以「分數」作為評定標準的管道，都整理在這裡。</p>
+  <dl class="meta">
+    <div><dt>Coverage</dt><dd>113・114・115 學年度</dd></div>
+    <div><dt>Channels</dt><dd>聯登分發・甄選・繁星</dd></div>
+    <div><dt>Source</dt><dd>聯登／甄選委員會官方統計</dd></div>
+    <div><dt>Updated</dt><dd>2026-12-18</dd></div>
+  </dl>
+  <p class="lead" style="font-size:13.5px">操作方式：點下方「上一頁／下一頁」，或使用鍵盤 <span class="kbd">←</span> <span class="kbd">→</span> 翻頁；手機可左右滑動。</p>
+</section>
+
+<!-- ============ 0 目錄 ============ -->
+<section class="slide" data-toc="0 目錄" data-n="0">
+  <div class="eyebrow"><span class="num">0</span><span class="kicker">Contents</span></div>
+  <h2 class="title">目錄</h2>
+  <p class="lead">先看哪些管道會用到分數，再依管道分別看三年的數字，最後是給同學的選擇建議。點任一項可直接跳頁。</p>
+  <div class="toc" id="toc"></div>
+</section>
+
+<!-- ============ 1.1 ============ -->
+<section class="slide" data-toc="1.1 哪些管道看分數" data-n="1.1">
+  <div class="eyebrow"><span class="num">1.1</span><span class="kicker">Admission Channels</span></div>
+  <h2 class="title">哪些管道看分數？</h2>
+  <p class="lead">四技日間部有好幾種入學管道，但不是每一種都用考試分數決定。下面依「看什麼」分成三類。</p>
+  <div class="grid3">
+    <div class="card brandcard"><span class="pill score">看總分</span><h3 class="sec" style="margin-top:8px"><span>聯合登記分發</span></h3><p>統測成績加權後的總分直接排序，分數最透明。</p></div>
+    <div class="card aicard"><span class="pill level">看級分</span><h3 class="sec" style="margin-top:8px"><span>甄選入學</span></h3><p>一階用統測級分篩選，二階面試或實作。</p></div>
+    <div class="card"><span class="pill rank">看名次</span><h3 class="sec" style="margin-top:8px"><span>科技校院繁星</span></h3><p>高中職在校成績排名，每年 2 個名額。</p></div>
+  </div>
+  <div class="grid2">
+    <div class="flat mutedcard"><span class="pill none">不看統測</span><p><strong>技優甄審</strong>：備審 20%＋面試 80%，證照與競賽決定資格。</p></div>
+    <div class="flat mutedcard"><span class="pill none">本系未參加</span><p><strong>四技申請入學（學測）</strong>：113–115 學年弘光只有 8 個系參加，本系不在其中。</p></div>
+  </div>
+</section>
+
+<!-- ============ 2.1 ============ -->
+<section class="slide" data-toc="2.1 聯登分發怎麼算分" data-n="2.1">
+  <div class="eyebrow"><span class="num">2.1</span><span class="kicker">Registration · Formula</span></div>
+  <h2 class="title">聯合登記分發：總分怎麼算</h2>
+  <p class="lead">統測每科滿分 100。本系三年都用同一套加權，專業科目的權重是共同科目的兩倍，<strong>總分滿分 700</strong>。</p>
+  <div class="formula">
+    <span>國文 ×1</span><i>+</i><span>英文 ×1</span><i>+</i><span>數學 ×1</span><i>+</i><span class="x2">專業(一) ×2</span><i>+</i><span class="x2">專業(二) ×2</span>
+  </div>
+  <div class="good"><b>換算小技巧：</b>總分 ÷ 7 ＝ 每一科平均要考幾分。例如 287 分 ≈ 每科平均 41 分。</div>
+  <div class="ai-callout"><b>為什麼專業科目特別重要：</b>專業(一)、(二)多拿 10 分，總分就多 20 分；共同科目多 10 分只多 10 分。準備時間有限的話，先顧專業科目。</div>
+</section>
+
+<!-- ============ 2.2 ============ -->
+<section class="slide" data-toc="2.2 聯登最低錄取總分" data-n="2.2">
+  <div class="eyebrow"><span class="num">2.2</span><span class="kicker">Registration · Cutoffs</span></div>
+  <h2 class="title">聯合登記分發：最低錄取總分</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>學年</th><th>群類</th><th>名額／錄取</th><th>最低錄取總分</th><th>每科平均</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">113</td><td>電機與電子群資電類</td><td class="mono">8／8</td><td class="score">228.00</td><td class="mono">32.6</td></tr>
+        <tr><td class="mono">114</td><td>電機與電子群資電類</td><td class="mono">4／4</td><td class="score">308.00</td><td class="mono">44.0</td></tr>
+        <tr><td class="mono">114</td><td>設計群</td><td class="mono">10／10</td><td class="score">252.00</td><td class="mono">36.0</td></tr>
+        <tr><td class="mono">114</td><td>商業與管理群</td><td class="mono">—</td><td class="score">231 *</td><td class="mono">33.0</td></tr>
+        <tr class="hl"><td class="mono">115</td><td>電機與電子群資電類</td><td class="mono">4／4</td><td class="score">291.50</td><td class="mono">41.6</td></tr>
+        <tr class="hl"><td class="mono">115</td><td>設計群</td><td class="mono">10／10</td><td class="score">287.00</td><td class="mono">41.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>待核對：</b>* 114 商管群 231 分取自大學問網站。113 學年官方統計表設計群沒有本系；115 商管群（1 名）官方數字尚未取得。同分參酌欄三年皆為<span style="white-space:nowrap">「--」</span>。</div>
+  <p class="src-note">資料：技專校院聯合登記分發委員會「各校系科組學程錄取總成績統計表（一般生）」。</p>
+</section>
+
+<!-- ============ 2.3 ============ -->
+<section class="slide" data-toc="2.3 聯登三年趨勢" data-n="2.3">
+  <div class="eyebrow"><span class="num">2.3</span><span class="kicker">Registration · Trend</span></div>
+  <h2 class="title">聯合登記分發：三年趨勢</h2>
+  <div class="grid2">
+    <div class="card aicard">
+      <div class="tag ai">資電類</div>
+      <div class="bars" style="margin-top:12px">
+        <div class="brow"><span>113</span><div class="track"><div class="fill a" style="--v:228"></div></div><b>228</b></div>
+        <div class="brow"><span>114</span><div class="track"><div class="fill a" style="--v:308"></div></div><b>308</b></div>
+        <div class="brow"><span>115</span><div class="track"><div class="fill a" style="--v:291.5"></div></div><b>291.5</b></div>
+      </div>
+    </div>
+    <div class="card brandcard">
+      <div class="tag brand">設計群</div>
+      <div class="bars" style="margin-top:12px">
+        <div class="brow"><span>113</span><div class="track"></div><b style="color:var(--ink-3)">—</b></div>
+        <div class="brow"><span>114</span><div class="track"><div class="fill b" style="--v:252"></div></div><b>252</b></div>
+        <div class="brow"><span>115</span><div class="track"><div class="fill b" style="--v:287"></div></div><b>287</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="good"><b>設計群 115 學年 ＋35 分：</b>從 252 升到 287，已經跟資電類（291.5）差不多。</div>
+  <div class="note"><b>資電類名額少、波動大：</b>114 學年名額從 8 減為 4，最低分一口氣從 228 跳到 308。名額越少，單一年分數越容易大起大落。</div>
+</section>
+
+<!-- ============ 3.1 ============ -->
+<section class="slide" data-toc="3.1 甄選篩選標準怎麼讀" data-n="3.1">
+  <div class="eyebrow"><span class="num">3.1</span><span class="kicker">Selection · How to Read</span></div>
+  <h2 class="title">甄選入學：篩選標準怎麼讀</h2>
+  <p class="lead">甄選分兩階段。第一階段用統測「級分」把人數篩到名額的 3 倍，第二階段到學校面試或實作。下面四步看懂官方表。</p>
+  <div class="stepgrid">
+    <div class="stepbox"><div class="sn">STEP 1</div><h4>依倍率逐科篩</h4><p>例：先用國文篩到名額 5 倍，再用專業(一)篩到 3 倍</p></div>
+    <div class="stepbox"><div class="sn">STEP 2</div><h4>看門檻級分</h4><p>表上的級分＝篩到最後一人時的級分，就是當年實際門檻</p></div>
+    <div class="stepbox"><div class="sn">STEP 3</div><h4>同級分超額</h4><p>同分的人太多時，再比「級分和」等項目</p></div>
+    <div class="stepbox"><div class="sn">STEP 4</div><h4>第二階段</h4><p>面試 50%（資安人才為實作 50%）＋統測成績</p></div>
+  </div>
+  <div class="note"><b>注意：</b>第二階段的最低錄取總成績官方沒有公告，所以甄選只能看到「能不能進第二階段」的門檻。</div>
+</section>
+
+<!-- ============ 3.2 ============ -->
+<section class="slide" data-toc="3.2 甄選 113 與 114 學年" data-n="3.2">
+  <div class="eyebrow"><span class="num">3.2</span><span class="kicker">Selection · 113–114</span></div>
+  <h2 class="title">甄選入學：113 與 114 學年門檻</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>群類</th><th>113 名額</th><th>113 門檻</th><th>114 名額</th><th>114 門檻</th></tr></thead>
+      <tbody>
+        <tr><td><strong>設計群</strong></td><td class="mono">23</td><td>專一 8</td><td class="mono">20</td><td>國文 8、專一 10</td></tr>
+        <tr><td><strong>商業與管理群</strong></td><td class="mono">21</td><td>專一 8</td><td class="mono">23</td><td>國文 4、專一 7</td></tr>
+        <tr><td><strong>影視群</strong></td><td class="mono">6</td><td>專一 7</td><td class="mono">2</td><td>國文 8、專一 10</td></tr>
+        <tr><td><strong>資電類（資安人才）</strong></td><td class="mono">8</td><td>專二 4</td><td class="mono">7</td><td>專二 4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ai-callout"><b>114 學年起加篩國文：</b>113 學年只看專業(一)，114 學年先用國文篩 5 倍再用專業(一)篩 3 倍。設計群專業(一)門檻也從 8 級分升到 10 級分，競爭變激烈。</div>
+  <p class="src-note">單位：統測級分。名額為一般考生名額。資料：四技二專甄選委員會「第一階段統一入學測驗篩選標準」。</p>
+</section>
+
+<!-- ============ 3.3 ============ -->
+<section class="slide" data-toc="3.3 甄選 115 學年" data-n="3.3">
+  <div class="eyebrow"><span class="num">3.3</span><span class="kicker">Selection · 115</span></div>
+  <h2 class="title">甄選入學：115 學年門檻</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>群類</th><th>名額</th><th>篩選倍率</th><th>門檻</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td><strong>設計群</strong></td><td class="mono">20</td><td>國文 5 倍 → 專一 3 倍</td><td>國文 7、專一 9</td></tr>
+        <tr><td><strong>商業與管理群</strong></td><td class="mono">24（另原住民 2）</td><td>國文 5 倍 → 專一 3 倍</td><td>國文 2、專一 5</td></tr>
+        <tr><td><strong>資電類</strong></td><td class="mono">1</td><td>國文 5 倍 → 專一 3 倍</td><td>國文 10、專一 6</td></tr>
+        <tr><td><strong>資電類（資安人才）</strong></td><td class="mono">5</td><td>專二 3 倍</td><td>專二 4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="good"><b>設計群略降：</b>國文 8 → 7、專業(一) 10 → 9。</div>
+    <div class="good"><b>商管群最好進二階：</b>三年門檻都偏低，115 學年國文 2、專業(一) 5 級分。</div>
+  </div>
+  <div class="note"><b>資料說明：</b>115 學年官方篩選標準檔無法讀取，本頁取自大學問網站。影視群 115 學年未招生。</div>
+</section>
+
+<!-- ============ 4.1 ============ -->
+<section class="slide" data-toc="4.1 科技校院繁星" data-n="4.1">
+  <div class="eyebrow"><span class="num">4.1</span><span class="kicker">Star Program</span></div>
+  <h2 class="title">科技校院繁星計畫</h2>
+  <p class="lead">繁星看的是在校成績排名，不是統測。表中的數字是錄取標準的「名次」（不分群別的考生排名）。</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>學年</th><th>志願代碼</th><th>名額</th><th>第一輪</th><th>第一輪遞補</th><th>第二輪</th><th>第三輪</th><th>第四輪</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td class="mono">113</td><td class="mono">08042</td><td class="mono">2</td><td class="mono">--</td><td class="mono">--</td><td class="mono">--</td><td class="mono">--</td><td class="score">3367</td></tr>
+        <tr><td class="mono">114</td><td class="mono">08043</td><td class="mono">2</td><td class="mono">--</td><td class="mono">--</td><td class="mono">--</td><td class="mono">--</td><td class="mono">--</td></tr>
+        <tr><td class="mono">115</td><td class="mono">08046</td><td class="mono">2</td><td class="mono">--</td><td class="mono">--</td><td class="mono">--</td><td class="mono">--</td><td class="mono">--</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>「--」是什麼意思：</b>官方沒有說明，可能代表該輪沒有錄取到人。114、115 學年各輪都是「--」，建議向本校招生策略中心確認。</div>
+  <p class="src-note">資料：科技校院繁星計畫聯合推薦甄選「各校系（組）、學程分發錄取標準」。</p>
+</section>
+
+<!-- ============ 4.2 ============ -->
+<section class="slide" data-toc="4.2 其他管道" data-n="4.2">
+  <div class="eyebrow"><span class="num">4.2</span><span class="kicker">Other Channels</span></div>
+  <h2 class="title">其他管道</h2>
+  <div class="grid2">
+    <div class="card brandcard">
+      <div class="tag brand">技優甄審 · 115</div>
+      <h3 class="sec" style="margin-top:6px"><span>不採計統測分數</span></h3>
+      <p>名額：電子 7、商業 7、商設 3<br>成績：學習歷程備審 20%＋面試 80%</p>
+    </div>
+    <div class="card aicard">
+      <div class="tag ai">身心障礙學生升學甄試</div>
+      <h3 class="sec" style="margin-top:6px"><span>115 最低登記標準</span></h3>
+      <p>自閉症類：資電 145、設計 121、商管 140<br>學習障礙類：資電 130、設計 154、商管 132</p>
+    </div>
+  </div>
+  <div class="note"><b>資料說明：</b>技優與身障甄試數字取自大學問網站，未與官方核對。四技日間部申請入學（學測）113–115 學年本系未參加。</div>
+</section>
+
+<!-- ============ 5.1 ============ -->
+<section class="slide" data-toc="5.1 給同學的選擇建議" data-n="5.1">
+  <div class="eyebrow"><span class="num">5.1</span><span class="kicker">Advice</span></div>
+  <h2 class="title">給同學的選擇建議</h2>
+  <div class="grid2">
+    <div class="card brandcard"><div class="tag brand">設計群</div><p style="margin-top:6px">聯登參考線約 <strong>290 分</strong>（每科平均 41）；甄選一階約國文 7、專業(一) 9 級分。</p></div>
+    <div class="card brandcard"><div class="tag brand">商業與管理群</div><p style="margin-top:6px">甄選門檻最低，先拚進第二階段，再靠面試表現。</p></div>
+    <div class="card aicard"><div class="tag ai">資電類</div><p style="margin-top:6px">聯登名額只有 4 名，分數波動大；對資安有興趣可走資安人才組。</p></div>
+    <div class="card aicard"><div class="tag ai">有證照或競賽成績</div><p style="margin-top:6px">技優甄審不看統測，面試占 80%，作品與表達最重要。</p></div>
+  </div>
+  <div class="ai-callout"><b>提醒：</b>以上是過去三年的結果，每年名額和報考人數都會變。用這些數字估「大概落在哪」，不要當成保證線。</div>
+</section>
+
+<!-- ============ 5.2 ============ -->
+<section class="slide" data-toc="5.2 資料來源與限制" data-n="5.2">
+  <div class="eyebrow"><span class="num">5.2</span><span class="kicker">Sources</span></div>
+  <h2 class="title">資料來源與限制</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>管道</th><th>來源</th><th>年度</th></tr></thead>
+      <tbody>
+        <tr><td>聯合登記分發</td><td>聯登委員會 錄取總成績統計表（一般生）</td><td><a href="https://www.jctv.ntut.edu.tw/downloads/113/union42/113_up01.pdf">113</a>・<a href="https://www.jctv.ntut.edu.tw/downloads/114/union42/114_up01.pdf">114</a>・<a href="https://www.jctv.ntut.edu.tw/downloads/115/union42/115_up01.pdf">115</a></td></tr>
+        <tr><td>甄選入學</td><td>甄選委員會 第一階段統測篩選標準</td><td><a href="https://www.jctv.ntut.edu.tw/downloads/113/apply/0002.pdf">113</a>・<a href="https://www.jctv.ntut.edu.tw/downloads/114/apply/0002.pdf">114</a></td></tr>
+        <tr><td>繁星</td><td>繁星 各校系分發錄取標準</td><td><a href="https://www.jctv.ntut.edu.tw/downloads/113/star/113_star_standard.pdf">113</a>・<a href="https://www.jctv.ntut.edu.tw/downloads/114/star/114_star_standard.pdf">114</a>・<a href="https://www.jctv.ntut.edu.tw/downloads/115/star/115_star_standard.pdf">115</a></td></tr>
+        <tr><td>補充資料</td><td><a href="https://www.unews.com.tw/Newschool/Department/82/2153">大學問 多遊系頁面</a>（115 甄選、技優、身障、114 商管）</td><td>—</td></tr>
+        <tr><td>本校彙整</td><td><a href="https://aar.hk.edu.tw/%e6%ad%b7%e5%b1%86%e8%81%af%e7%99%bb%e9%8c%84%e5%8f%96%e5%88%86%e6%95%b8%e5%8f%83%e8%80%83/">弘光招生策略中心 歷屆聯登錄取分數</a></td><td>歷年</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>尚待官方核對：</b>聯登商管群 114／115 學年、113 學年影視群的官方數字，以及 115 學年甄選篩選標準。</div>
+  <p class="src-note">整理日期：2026-12-18。</p>
+</section>
+
+</main>
+
+<nav class="navbar">
+  <button class="navbtn" id="prevBtn" type="button">← 上一頁</button>
+  <div class="counter"><b id="curNo">1</b> / <span id="totNo">13</span>　<span id="curLabel"></span></div>
+  <select class="jump" id="jump" aria-label="跳到指定頁面"></select>
+  <button class="navbtn" id="nextBtn" type="button">下一頁 →</button>
+</nav>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var bar=document.getElementById('bar');
+  var curNo=document.getElementById('curNo'), totNo=document.getElementById('totNo'), curLabel=document.getElementById('curLabel');
+  var prevBtn=document.getElementById('prevBtn'), nextBtn=document.getElementById('nextBtn');
+  var jump=document.getElementById('jump'), tocEl=document.getElementById('toc'), themebtn=document.getElementById('themebtn');
+  var idx=0;
+  totNo.textContent=slides.length;
+
+  // 下拉選單：列出所有頁面
+  slides.forEach(function(s,i){
+    var opt=document.createElement('option');
+    opt.value=i; opt.textContent=(i+1)+'　'+s.getAttribute('data-toc');
+    jump.appendChild(opt);
+  });
+
+  // 目錄頁：自動由各頁 data-toc 產生（略過封面與目錄本身）
+  slides.forEach(function(s,i){
+    if(i<2) return;
+    var b=document.createElement('button');
+    b.type='button';
+    b.innerHTML='<b>'+s.getAttribute('data-n')+'</b><span>'+s.getAttribute('data-toc').replace(/^\S+\s/,'')+'</span>';
+    b.addEventListener('click',function(){show(i);});
+    tocEl.appendChild(b);
+  });
+
+  // 切換頁面：只顯示目前這一頁，並把頁碼寫進網址 #頁碼 方便分享
+  function show(i){
+    idx=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){s.style.display=(j===idx)?'':'none';});
+    stage.scrollTop=0; stage.focus({preventScroll:true});
+    bar.style.width=((idx+1)/slides.length*100)+'%';
+    curNo.textContent=idx+1; curLabel.textContent=slides[idx].getAttribute('data-toc');
+    jump.value=idx;
+    prevBtn.disabled=(idx===0); nextBtn.disabled=(idx===slides.length-1);
+    if(location.hash!=='#'+(idx+1)) history.replaceState(null,'','#'+(idx+1));
+  }
+  prevBtn.addEventListener('click',function(){show(idx-1);});
+  nextBtn.addEventListener('click',function(){show(idx+1);});
+  jump.addEventListener('change',function(){show(parseInt(jump.value,10));});
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='SELECT') return;
+    if(e.key==='ArrowRight'||e.key==='PageDown') show(idx+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp') show(idx-1);
+  });
+
+  // 手機左右滑動（水平位移大於 60px 且大於垂直位移才翻頁，避免和捲動衝突）
+  var x0=null,y0=null;
+  stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)) show(idx+(dx<0?1:-1));
+    x0=y0=null;
+  });
+
+  window.addEventListener('hashchange',function(){
+    var n=(parseInt(location.hash.slice(1),10)||1)-1;
+    if(n!==idx) show(n);
+  });
+
+  // 深淺色切換，記住使用者選擇
+  themebtn.addEventListener('click',function(){
+    var root=document.documentElement, cur=root.getAttribute('data-theme');
+    var sysDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next=cur==='dark'?'light':(cur==='light'?(sysDark?'dark':'light'):(sysDark?'light':'dark'));
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('mgda-theme',next);}catch(e){}
+  });
+  try{var saved=localStorage.getItem('mgda-theme'); if(saved) document.documentElement.setAttribute('data-theme',saved);}catch(e){}
+
+  show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
